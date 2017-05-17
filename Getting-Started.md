@@ -9,4 +9,4 @@ Install on [Mac]()
   
 Double-click the Desktop icon or find it in the Start menu and click. This will open two windows:  
 
-![Alt text](\Users\hp\Desktop\Capture.PNG)
+![Alt text](C:\Users\hp\Desktop\Capture.PNG)
