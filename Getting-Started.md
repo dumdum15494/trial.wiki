@@ -57,7 +57,7 @@ This will display the extracted ion chromatogram (EIC) with peaks marked by empt
 
 ![](http://i68.tinypic.com/2qmg45i.png "Peak grouping")  
 
-Study the EIC to analyze peak quality. An experienced user can group the peaks into 'good' and 'bad' peaks based on the shape of the EIC.  
+You can go through the compounds in the peak data table and mark the correctly annotated peaks as 'good' peaks and all misannotated peaks into 'bad' peaks using the options above the table header.  
 
 ### 7. Exporting the data  
 
