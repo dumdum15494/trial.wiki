@@ -4,7 +4,8 @@ Here is a quick guide to help you get started on El-Maven:
 El-Maven is available for Windows, Linux and Mac users. Follow the instruction manual linked below to download and set up El-Maven on your machine.  
 Install on [Windows](https://elucidatainc.github.io/ElMaven/main/2016/02/12/windows-installation.html)  
 Install on [Ubuntu](https://elucidatainc.github.io/ElMaven/main/2016/02/12/ubuntu-installation.html)  
-Install on [Mac]()
+Install on [Mac]()  
+
 ### 2. Launch Application  
   
 Double-click the El-Maven icon on your Desktop or select it from the Start menu. This will open two windows:  
@@ -47,7 +48,7 @@ Peak-feature detection can be performed by clicking on the 'Peaks' button in the
 
 ![](http://i64.tinypic.com/2ypivmc.png "User settings")  
 
-Fill in the User settings for peak detection like shown. Select the checkbox beside 'Compound Database Search' and select the current reference file name from the drop down menu. Move to the 'EIC Processing and Filtering' tab and click on the 'Load Model' button to load the .model file provided with the test dataset. The other options will be explained in detail in future tutorials. Finally, click on 'Find Peaks' button.  
+Fill in the User settings for peak detection like shown. Select the checkbox beside 'Compound Database Search' and select the current reference file name from the drop down menu. The other options will be explained in detail in future tutorials. Finally, click on 'Find Peaks' button.  
 
 ![](http://i64.tinypic.com/1q4y0l.png "Chromatogram and peak data table")  
 
