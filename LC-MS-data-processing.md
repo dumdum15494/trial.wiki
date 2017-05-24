@@ -1,7 +1,7 @@
-Here we are going to walk you through LC/MS data processing with El-Maven in detail. We hope you have gone through our Getting Started guide and are familiar with the basics (loading the sample, exporting data etc) so let us start with the general workflow involved in El-Maven:  
+This is an detailed guide for Untargeted LC/MS data processing with El-Maven. We advise you to go through our Getting Started guide to learn the basics (loading the sample, exporting data, etc). Following is the general workflow involved in El-Maven:  
 
-![]()  
-El-Maven Workflow. Peak detection, alignment, grouping and scoring are done multiple times for best results. Data from two different sample sets can be compared using visualization tools and easily exported to other formats.  
+![](http://i64.tinypic.com/xkzsrt.png)  
+*El-Maven Workflow. Peak detection, alignment, grouping and scoring are done multiple times for best results. Data from two different sample sets can be compared using visualization tools and easily exported to other formats.*  
 
 ### 1. Load Sample  
 
@@ -54,6 +54,8 @@ Fill in the settings for 'Peak Scoring'. As mentioned earlier, a machine learnin
 
 #### Feature Detection Selection  
 
+![](http://i63.tinypic.com/24zajrq.png)  
+
 Move to the 'Feature Detection Selection' tab. In case of untargeted feature detection, check the box titled 'Automated Feature Detection' and enter the 'Mass Domain Resolution' which is equal to or greater than the resolution power of the instrument in ppm (parts per million). 'Time Domain Resolution' is the average number of scans across a peak. This value also depends on the instrument. If you are looking for peaks in a particular m/z, intensity or rt range, there is an option to adjust the ranges. There is a 'Auto Detect and Ignore Isotope' option in case you do not wish to find isotopic peaks.  
 
 The 'Match Fragmentation' panel is currently under work for LC/MS/MS data processing.  
@@ -63,6 +65,8 @@ Check the 'Report Isotopic Peaks' box if you have labeled data. Clicking on the 
 #### Manual data inspection  
 
 A new table will appear on the bottom with peak groups as rows and their associated m/z, retention time, max intensity, etc as columns. To hide/unhide this table, click on the newly created, lowermost icon on the right toolbar. A new icon will be created every time you perform peak detection. Click on any row to look at the detected peak groups across samples.
+
+![](http://i65.tinypic.com/noeuet.png)  
 
 You can go through the table and mark the peaks as 'good' by clicking on the blue check mark on the toolbar above the table and 'bad' by clicking on the orange X. You can also right click an entry and mark it as good or bad. There are multiple export options available for peak data. You can either generate a PDF report to save the EIC for every metabolite, export data for a particular group in .csv format or export the EICs to a Json file.  
 
