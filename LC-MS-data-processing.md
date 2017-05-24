@@ -68,10 +68,17 @@ Check the 'Report Isotopic Peaks' box if you have labeled data. Clicking on the 
 
 #### Manual data inspection  
 
-A new table will appear on the bottom with peak groups as rows and their associated m/z, retention time, max intensity, etc as columns. To hide/unhide this table, click on the new lowermost icon on the right toolbar. A new icon will be created every time you perform peak detection. Click on any row to look at the detected peak groups across samples.
+A new table will appear on the bottom with peak groups as rows and their associated m/z, retention time, max intensity, etc as columns. To hide/unhide this table, click on the newly created, lowermost icon on the right toolbar. A new icon will be created every time you perform peak detection. Click on any row to look at the detected peak groups across samples.
 
-You can go through the table and mark the peaks as good/bad by clicking on the g
+You can go through the table and mark the peaks as 'good' by clicking on the blue check mark on the toolbar above the table and 'bad' by clicking on the orange X. You can also right click an entry and mark it as good or bad. There are multiple export options available for peak data. You can either generate a PDF report to save the EIC for every metabolite, export data for a particular group in .csv format or export the EICs to a Json file.  
 
+#### Comparing samples from different sets  
 
+Say, you are analyzing samples that differ in a certain respect, for example, samples from a diseased cell and a healthy cell. In that case you would want to compare the EICs from the two sets of samples in order to study the difference between them. By default, all sample files in the samples panel are marked as set 'A'. You can go through the list and classify the samples by double-clicking the set column and entering a text label for each row. In case your signal needs to be normalized by a scaling factor, double-click the 'Scaling' column and enter the factor by which that sample should be scaled. Normalization could be required if the sample volumes are different between two sets, or the dilution factor are different, etc. Repeat the peak detection process after you change the scaling factor.  
 
-#reminder-> add show spectra, show alignment visualization(mark it too)
+Select the 'Scatter Plot' icon in the toolbar above the table to open the 'Compare Samples' window. Set the min 'p. value', 'Min. Intensity' and number of 'Min. Good Samples' to filter the data. The minimum number of good samples should be less than or equal to the number of samples being analyzed. The circle size in a scatter plot represents the log2 fold change between the two sets. Enter the 'min LOG2 Fold Diff' to be used as cut-off. 'Set Missing Value' fills in the entered value where there is missing data. Select the two samples to be compared in the top panel and click 'Compare Sets' and 'Done'.  
+
+![]()  
+
+Analyze the resulting plot. In this example, set B has consistently higher intensities than set A samples. Most of the points falling on the diagonal line indicates high similarity between the sets. Click on the data point (or circle) to look at the associated EIC. The 'Show Spectra' widget on the right toolbar opens up the mass spectra of the selected data point in a new window. The x-axis represents the m/z value and intensity of that metabolite is represented on the y-axis. Double-click on your ion of interest so it is marked red. Pointing your cursor on the next peak will give you the percentage difference in abundance between the two ions. If your data has C<sup>13</sup> ions, the ![](<img src="http://bit.ly/2rP7bOE" align="center" border="0" alt=" \Delta m" width="33" height="14" />) 
+#reminder-> add show spectra, show alignment visualization(mark it too), find scatter plot details, 
