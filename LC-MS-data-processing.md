@@ -39,9 +39,9 @@ Repeat the process for a few m/z values and look how well the peaks have been al
 
 Peak detection is performed after alignment to find more peaks/features. The algorithm groups identical peaks across samples and calculates the quality score by a machine learning algorithm. Click on the 'Peaks' icon on the top toolbar and it will open a Peak Detection settings window.  
 
-![](http://i65.tinypic.com/k3yme.png "EIC Processing and Filtering")  
-
 #### EIC Processing and Filtering  
+
+![](http://i65.tinypic.com/k3yme.png "EIC Processing and Filtering")  
 
 By default, the 'EIC Processing and Filtering' tab is open. Fill in the user settings in the 'EIC Processing' panel. There are three algorithms provided for EIC smoothing: 1)Savitzky-Golay- low-pass filter performs a least square fit for a small set of data to a polynomial and center of the fitted curve as a smoothed data point. It preserves the original shape and features of the signal better than most other filters ([Learn more](https://www.researchgate.net/publication/270819321_Smoothing_and_Differentiation_of_Data_by_Simplified_Least_Squares_Procedures)), 2)Gaussian- reduces noise and detail by averaging over neighborhood with the central pixel having higher weight. 
 ([Learn more](https://people.csail.mit.edu/asolar/papers/pldi276-chaudhuri.pdf)), 3)Moving Average- takes the simple average of all points over time therefore only used when there are no trends in the data. Least preferred method for smoothing ([Learn more](https://www.wavemetrics.com/products/igorpro/dataanalysis/signalprocessing/smoothing.htm))  
@@ -74,13 +74,19 @@ You can go through the table and mark the peaks as 'good' by clicking on the blu
 
 Say, you are analyzing samples that differ in a certain respect, for example, samples from a diseased cell and a healthy cell. In that case you would want to compare the EICs from the two sets of samples in order to study the difference between them. By default, all sample files in the samples panel are marked as set 'A'. You can go through the list and classify the samples by double-clicking the set column and entering a text label for each row. In case your signal needs to be normalized by a scaling factor, double-click the 'Scaling' column and enter the factor by which that sample should be scaled. Normalization could be required if the sample volumes are different between two sets, or the dilution factor are different, etc. Repeat the peak detection process after you change the scaling factor.  
 
+![](http://i68.tinypic.com/2h6de69.png)  
+
 Select the 'Scatter Plot' icon in the toolbar above the table to open the 'Compare Samples' window. Set the min 'p. value', 'Min. Intensity' and number of 'Min. Good Samples' to filter the data. The minimum number of good samples should be less than or equal to the number of samples being analyzed. The circle size in a scatter plot represents the log2 fold change between the two sets. Enter the 'min LOG2 Fold Diff' to be used as cut-off. 'Set Missing Value' fills in the entered value where there is missing data. Select the two samples to be compared in the top panel and click 'Compare Sets' and 'Done'.  
 
-![]()  
+![](http://i65.tinypic.com/26442ms.png)  
 
 Analyze the resulting plot. In this example, set B has consistently higher intensities than set A samples. Most of the points falling on the diagonal line indicates high similarity between the sets. Click on the data point (or circle) to look at the associated EIC. The 'Show Spectra' widget on the right toolbar opens up the mass spectra of the selected data point in a new window. The x-axis represents the m/z value and intensity of that metabolite is represented on the y-axis. Double-click on your ion of interest so it is marked red. Pointing your cursor on the next peak will give you the percentage difference in abundance between the two ions. If your data has C<sup>13</sup> ions, the ![](http://bit.ly/2rP7bOE) value between the C<sup>12</sup> and C<sup>13</sup> peaks will be approximately 1.0033. You can look for other isotopes in the same way.  
 
+![capture8](https://cloud.githubusercontent.com/assets/28699913/26404327/254cc572-40af-11e7-87ed-1c2d2b4f04f4.PNG)
+
 ### 5. Compound Identification  
+
+![](http://i68.tinypic.com/17zdcn.png)  
 
 m/z ratio can be used to find out the compound formula from the KEGG database. Click on the 'Show Match Compound' widget on the right toolbar to obtain a list of all compounds in KEGG with the provided m/z ratio or the mass of the selected EIC. The error margin can be adjusted in the compound search window.  
 
