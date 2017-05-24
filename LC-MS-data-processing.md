@@ -10,13 +10,9 @@ Load all the .mzXML files into El-Maven. If your data has blank samples, select 
 ![](http://i63.tinypic.com/2moulnd.png "Setting blanks")  
 The dataset provided does not have blanks and this is for demonstration purposes only.  
 
-### 2. Load Reference  
+### 2. Alignment  
 
-Load the reference file from the File menu. This step is only applicable if you are performing targeted feature detection and have a compounds reference file available for the dataset. Compound reference files contain a set of compounds with their respective mass/charge(m/z) values and retention times(rt). El-Maven compares the observed m/z and rt values with the reference file to annotate unknown compounds in the sample.  
-
-### 3. Alignment  
-
-LC/MS is performed for multiple samples which could lead to a drift in retention time across samples. Alignment of the samples corrects for that drift. To perform alignment, click on the 'Align' button on the top tool bar as shown.  
+Multiple runs in LC/MS can lead to a drift in retention time across samples. Alignment of the samples corrects for that drift. To perform alignment, click on the 'Align' button on the top tool bar as shown.  
 
 ![](http://i67.tinypic.com/ws76fo.png "Alignment settings")  
 
@@ -24,7 +20,7 @@ You will see a dialog box for alignment settings. The first panel is for group s
 
 The first entry in the panel, 'Group must contain at least [X] good peaks', defines the least number of samples that should have a particular peak to consider that peak group for alignment. Therefore its value should not exceed the number of samples in your experiment. The second input limits the total number of groups in an alignment. Setting too high a number increases the computation time while too low a number might lead to missing important peak groups. The default value of 1000 is considered appropriate for most experiments. Third entry is 'Peak Grouping Window' which controls the number of scans required to get the most accurate peaks. Enter a high number if the reproducibility is low to ensure best results.  
 
-The next panel is for 'Peak Selection' settings. The 'Minimum Peak Intensity' values depends on the instrumentation. 'Minimum peak S/N ratio' is the minimum signal to noise ratio of your experiment and 'Minimum Peak Width' is the least number of scans to be considered to evaluate the width of any peak. If you are performing untargeted feature detection, choose 'Automated Peak Detection' algorithm for peak detection. In case, you have a compounds reference file, choose 'Compound Database Search' and select the name of your reference file in the next entry.  
+The next panel is for 'Peak Selection' settings. The 'Minimum Peak Intensity' values depends on the instrumentation. 'Minimum peak S/N ratio' is the minimum signal to noise ratio of your experiment and 'Minimum Peak Width' is the least number of scans to be considered to evaluate the width of any peak. If you are performing untargeted feature detection, choose 'Automated Peak Detection' algorithm for peak detection.  
 
 In the 'Alignment Algorithm' panel, fill in the number of times El-Maven should fit a model to the data in order to align it. The polynomial degree is the degree of the non-linear model. Recommended settings are entered by default. Click the 'Align' button at the bottom.  
 
@@ -39,7 +35,7 @@ You can also see a bar graph above the EIC. By default, it shows the Area Top or
 
 Repeat the process for a few m/z values and look how well the peaks have been aligned. Failing which, you are suggested to change the alignment settings, in particular the grouping window size and peak intensity, and perform the alignment again. After successful alignment of the samples you may save your workspace as a .mzroll file from the File menu for future use.  
 
-### 4. Peak Detection  
+### 3. Peak Detection  
 
 Peak detection is performed after alignment to find more peaks/features. The algorithm groups identical peaks across samples and calculates the quality score by a machine learning algorithm. Click on the 'Peaks' icon on the top toolbar and it will open a Peak Detection settings window.  
 
@@ -60,8 +56,6 @@ Fill in the settings for 'Peak Scoring'. As mentioned earlier, a machine learnin
 
 Move to the 'Feature Detection Selection' tab. In case of untargeted feature detection, check the box titled 'Automated Feature Detection' and enter the 'Mass Domain Resolution' which is equal to or greater than the resolution power of the instrument in ppm (parts per million). 'Time Domain Resolution' is the average number of scans across a peak. This value also depends on the instrument. If you are looking for peaks in a particular m/z, intensity or rt range, there is an option to adjust the ranges. There is a 'Auto Detect and Ignore Isotope' option in case you do not wish to find isotopic peaks.  
 
-In case of targeted feature detection, check the box titled 'Compound Database Search' and select the compound reference file from the drop down menu. 'EIC Extraction Window' sets the allowed range of m/z variation (in ppm) between detected peaks and the reference file for every metabolite. Check the 'Match Retention Times' box to set a range for rt variation between the samples and reference file for every peak group. 'Limit Number of Reported Groups per Compound' value (say x) should be equal to or less than the number of samples being analyzed. The software will then choose at most x samples with the best peaks for every compound for peak grouping.  
-
 The 'Match Fragmentation' panel is currently under work for LC/MS/MS data processing.  
 
 Check the 'Report Isotopic Peaks' box if you have labeled data. Clicking on the 'Isotope Detection Options' will open the user settings window for Isotope Detection. Choose the labels present in your sample and how you wish to visualize them. Click on 'Find Peaks' to perform Peak Detection.  
@@ -72,7 +66,7 @@ A new table will appear on the bottom with peak groups as rows and their associa
 
 You can go through the table and mark the peaks as 'good' by clicking on the blue check mark on the toolbar above the table and 'bad' by clicking on the orange X. You can also right click an entry and mark it as good or bad. There are multiple export options available for peak data. You can either generate a PDF report to save the EIC for every metabolite, export data for a particular group in .csv format or export the EICs to a Json file.  
 
-#### Comparing samples from different sets  
+### 4. Comparing samples from different sets  
 
 Say, you are analyzing samples that differ in a certain respect, for example, samples from a diseased cell and a healthy cell. In that case you would want to compare the EICs from the two sets of samples in order to study the difference between them. By default, all sample files in the samples panel are marked as set 'A'. You can go through the list and classify the samples by double-clicking the set column and entering a text label for each row. In case your signal needs to be normalized by a scaling factor, double-click the 'Scaling' column and enter the factor by which that sample should be scaled. Normalization could be required if the sample volumes are different between two sets, or the dilution factor are different, etc. Repeat the peak detection process after you change the scaling factor.  
 
@@ -80,5 +74,10 @@ Select the 'Scatter Plot' icon in the toolbar above the table to open the 'Compa
 
 ![]()  
 
-Analyze the resulting plot. In this example, set B has consistently higher intensities than set A samples. Most of the points falling on the diagonal line indicates high similarity between the sets. Click on the data point (or circle) to look at the associated EIC. The 'Show Spectra' widget on the right toolbar opens up the mass spectra of the selected data point in a new window. The x-axis represents the m/z value and intensity of that metabolite is represented on the y-axis. Double-click on your ion of interest so it is marked red. Pointing your cursor on the next peak will give you the percentage difference in abundance between the two ions. If your data has C<sup>13</sup> ions, the ![](<img src="http://bit.ly/2rP7bOE" align="center" border="0" alt=" \Delta m" width="33" height="14" />) 
-#reminder-> add show spectra, show alignment visualization(mark it too), find scatter plot details, 
+Analyze the resulting plot. In this example, set B has consistently higher intensities than set A samples. Most of the points falling on the diagonal line indicates high similarity between the sets. Click on the data point (or circle) to look at the associated EIC. The 'Show Spectra' widget on the right toolbar opens up the mass spectra of the selected data point in a new window. The x-axis represents the m/z value and intensity of that metabolite is represented on the y-axis. Double-click on your ion of interest so it is marked red. Pointing your cursor on the next peak will give you the percentage difference in abundance between the two ions. If your data has C<sup>13</sup> ions, the ![](http://bit.ly/2rP7bOE) value between the C<sup>12</sup> and C<sup>13</sup> peaks will be approximately 1.0033. You can look for other isotopes in the same way.  
+
+### 5. Compound Identification  
+
+m/z ratio can be used to find out the compound formula from the KEGG database. Click on the 'Show Match Compound' widget on the right toolbar to obtain a list of all compounds in KEGG with the provided m/z ratio or the mass of the selected EIC. The error margin can be adjusted in the compound search window.  
+
+#reminder-> show alignment visualization(mark it too), find scatter plot details 
