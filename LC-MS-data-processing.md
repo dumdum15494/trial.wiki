@@ -61,7 +61,7 @@ Move to the _Feature Detection Selection_ tab. In case of untargeted feature det
 
 The _Match Fragmentation_ panel is currently under work for LC/MS/MS data processing.  
 
-Check the _Report Isotopic Peaks_ box if you have labeled data. Clicking on the _Isotope Detection Options_ will open the user settings window for Isotope Detection. Choose the labels present in your sample and how you wish to visualize them. Click on _Find Peaks_ to perform Peak Detection.  
+Check the _Report Isotopic Peaks_ box if you have labeled data. We will cover Isotope detection in a future tutorial. Click on _Find Peaks_ to perform Peak Detection.  
 
 #### Manual data inspection  
 
