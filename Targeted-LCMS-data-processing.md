@@ -32,7 +32,7 @@ The next panel is for _Peak Selection_ settings. The _Minimum Peak Intensity_ va
 In the _Alignment Algorithm_ panel, fill in the number of times ElMaven should fit a model to the data in order to align it. The polynomial degree is the degree of the non-linear model. Recommended settings are entered by default. Click the _Align_ button at the bottom.  
 
 #### Alignment Analysis  
-![](http://i68.tinypic.com/11h88m1.png "Alignment analysis")  
+![](https://cloud.githubusercontent.com/assets/28699913/26784246/3f4e70aa-4a1a-11e7-813d-b5147fd0d8eb.PNG "Alignment analysis")  
 
 An alignment graph is created after the process is complete that plots the deviation in retention time across samples against the retention time. You can also see the extracted ion chromatogram for all samples at a particular retention time. To make sure the alignment has been done properly, enter an m/z value in the top-right text box and look for peaks in the EIC. If no peak is visible, zoom out by clicking on the magnifying glass icon above the EIC panel. The ppm(parts per million) window beside the m/z text box reflects the mass accuracy of the instrument. Increase the value in the ppm window if there are still no peaks visible. Contrary to this, if there is too much noise in the data, decrease the value in the ppm window and check again.  
 
